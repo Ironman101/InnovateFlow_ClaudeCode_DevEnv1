@@ -1,0 +1,24 @@
+# Example Terraform variables file
+# Copy this file to terraform.tfvars and customize for your environment
+
+# AWS Region
+aws_region = "us-east-1"
+
+# Environment name
+environment = "dev"
+
+# EC2 Instance Configuration
+instance_type = "t3.medium"  # t3.medium (2 vCPU, 4GB RAM) recommended minimum
+instance_name = "windows-vscode-vm"
+
+# IMPORTANT: Replace with your AWS EC2 key pair name
+# Create a key pair in AWS Console first if you don't have one
+key_name = "your-key-pair-name"
+
+# Security: Restrict RDP access to your IP address
+# Find your IP: curl ifconfig.me
+# Example: allowed_rdp_cidr = ["203.0.113.0/32"]
+allowed_rdp_cidr = ["0.0.0.0/0"]  # WARNING: This allows RDP from anywhere! Change this!
+
+# Root volume size (GB)
+root_volume_size = 100  # Increase if you need more space for development
